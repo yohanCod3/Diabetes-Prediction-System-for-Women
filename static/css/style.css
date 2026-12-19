@@ -1,0 +1,256 @@
+:root {
+    --primary: #0ea5e9;
+    --teal: #0d9488;
+    --dark: #0f172a;
+    --muted: #64748b;
+    --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 45%, #ecfeff 100%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--dark);
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navbar Glass */
+.navbar-glass {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--teal), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Hero dengan Canvas 3D */
+.hero-3d {
+    position: relative;
+    background: radial-gradient(circle at top right, #0e7490 0%, #0f172a 70%);
+    color: #ffffff;
+    border-radius: 1.5rem;
+    padding: 4rem 2.5rem;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+}
+
+#heroCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    color: #e0f2fe;
+}
+
+/* Glass Card & 3D Hover */
+.card-glass {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transform-style: preserve-3d;
+}
+
+.card-tilt:hover {
+    transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+    box-shadow: 0 20px 40px rgba(14, 165, 233, 0.14);
+}
+
+.icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(13, 148, 136, 0.14), rgba(14, 165, 233, 0.16));
+    color: var(--teal);
+    font-size: 1.4rem;
+}
+
+/* Animated Gradient Button */
+.btn-gradient {
+    background: linear-gradient(135deg, var(--teal), var(--primary));
+    color: #ffffff;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
+}
+
+/* Form Inputs */
+.form-control {
+    border-radius: 0.75rem;
+    border: 1px solid #cbd5e1;
+    padding: 0.65rem 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.18);
+}
+
+/* Result Badges */
+.result-badge-positive {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.result-badge-negative {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+/* Progress Animation */
+.progress-bar-animated-fill {
+    transition: width 1s ease-in-out;
+}
+
+/* Footer */
+footer {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Subtle Pulse Dot */
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.status-dot.online {
+    background-color: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+}
+
+.status-dot.offline {
+    background-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25);
+}
+
+@media (max-width: 768px) {
+    .hero-3d {
+        padding: 2.5rem 1.5rem;
+    }
+}
+
+/* === DARK MODE OVERRIDES === */
+[data-bs-theme="dark"] {
+    --dark: #f1f5f9;
+    --muted: #94a3b8;
+    --bg-gradient: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #111827 100%);
+}
+
+[data-bs-theme="dark"] .navbar-glass {
+    background: rgba(15, 23, 42, 0.85);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+[data-bs-theme="dark"] .card-glass {
+    background: rgba(30, 41, 59, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-bs-theme="dark"] .bg-white {
+    background-color: #1e293b !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+    color: #f1f5f9;
+}
+
+[data-bs-theme="dark"] .table-light,
+[data-bs-theme="dark"] .table-light th {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+[data-bs-theme="dark"] .form-control {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+    color: #64748b;
+}
+
+[data-bs-theme="dark"] .alert-light {
+    background-color: #1e293b;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+[data-bs-theme="dark"] footer {
+    background: rgba(15, 23, 42, 0.82);
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .text-muted {
+    color: #94a3b8 !important;
+}
+
+.btn-theme-toggle {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: transparent;
+    color: var(--dark);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-theme-toggle:hover {
+    background-color: rgba(14, 165, 233, 0.12);
+    transform: rotate(15deg);
+}
